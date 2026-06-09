@@ -1,0 +1,81 @@
+{
+  "explain.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "concept": "API (Application Programming Interface)",
+        "audience_level": "beginner",
+        "reasoning": "An API acts as a bridge between different software applications, enabling them to communicate and share data without needing to understand each other's inner workings.",
+        "explanation": "An API (Application Programming Interface) is like a set of rules that allows different software programs to talk to each other. For example, when you use an app on your phone to check the weather, that app uses an API to request information from a remote server that provides weather data.",
+        "analogy": "An API is like a restaurant menu. The menu provides a list of dishes you can order, and when you make a request (like asking for a specific dish), the kitchen prepares it for you without you needing to know how to cook it.",
+        "key_takeaway": "APIs allow different software applications to communicate efficiently and share data, making development easier and more versatile."
+      },
+      {
+        "augmented": true,
+        "concept": "Machine Learning",
+        "audience_level": "beginner",
+        "reasoning": "Machine learning is a foundational concept in artificial intelligence that allows computers to learn from data and improve over time without being explicitly programmed.",
+        "explanation": "Machine learning involves teaching computers to recognize patterns in data, so they can make predictions or decisions based on that information. For example, if you have a lot of photos of cats and dogs, you can train a machine learning model to recognize which photos contain cats and which contain dogs based on their features.",
+        "analogy": "It's like teaching a child to identify fruits by showing them various pictures of apples, bananas, and oranges until they can tell them apart by themselves.",
+        "key_takeaway": "Machine learning enables computers to learn from experience and make informed decisions based on data."
+      },
+      {
+        "augmented": true,
+        "concept": "Encryption",
+        "audience_level": "beginner",
+        "reasoning": "Encryption is important for keeping information safe and private, making it accessible only to those who are authorized to see it.",
+        "explanation": "Encryption is the process of converting data into a code to prevent unauthorized access. This way, even if someone intercepts the data, they won't be able to understand it without the correct key.",
+        "analogy": "It's like locking your diary with a key; only you and a trusted friend who has a copy of the key can read what’s inside.",
+        "key_takeaway": "Encryption secures your information by transforming it into a coded format that can only be read by someone with the proper key."
+      },
+      {
+        "augmented": true,
+        "concept": "Docker Container",
+        "audience_level": "intermediate",
+        "reasoning": "Docker containers are essential for software development as they provide a consistent environment to run applications, helping to avoid issues that arise from differences in system configurations.",
+        "explanation": "A Docker container is a lightweight, portable unit that packages an application and all its dependencies, allowing it to run consistently across different computing environments. Containers encapsulate the software and the system libraries it needs, ensuring that it behaves the same no matter where it’s deployed.",
+        "analogy": "Think of a Docker container like a shipping container used in logistics. Just as a shipping container holds everything needed for transport regardless of the cargo ship or truck it travels on, a Docker container holds all the components of an application so it can run seamlessly on any machine.",
+        "key_takeaway": "Docker containers provide a standardized and isolated environment for running applications, which simplifies deployment and reduces conflicts between software dependencies."
+      }
+    ],
+    "signature": {
+      "instructions": "Explain a technical concept clearly for a non-technical audience.",
+      "fields": [
+        {
+          "prefix": "Concept:",
+          "description": "A technical concept to explain"
+        },
+        {
+          "prefix": "Audience Level:",
+          "description": "Target audience: 'beginner', 'intermediate', or 'expert'"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Explanation:",
+          "description": "A clear, accessible explanation of the concept"
+        },
+        {
+          "prefix": "Analogy:",
+          "description": "A real-world analogy that makes the concept intuitive"
+        },
+        {
+          "prefix": "Key Takeaway:",
+          "description": "One sentence summarizing the most important point"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.1.3",
+      "cloudpickle": "3.1"
+    }
+  }
+}

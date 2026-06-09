@@ -1,0 +1,256 @@
+{
+  "decompose.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "question": "At which university did the creator of ImageNet work?",
+        "reasoning": "To determine the university where the creator of ImageNet worked, we must first identify the person who created ImageNet. Once we know the creator, we can then find out which university they were affiliated with or worked at during the time ImageNet was developed or became well-known.",
+        "sub_questions": [
+          "Who created ImageNet?",
+          "Which university did the creator of ImageNet work at?"
+        ]
+      },
+      {
+        "augmented": true,
+        "question": "In which country is the university where Geoffrey Hinton was a professor?",
+        "reasoning": "To determine the country where the university is located where Geoffrey Hinton was a professor, we first need to identify which university this refers to. After identifying the university, we can then find out the country in which the university is situated.",
+        "sub_questions": [
+          "At which university was Geoffrey Hinton a professor?",
+          "In which country is this university located?"
+        ]
+      },
+      {
+        "augmented": true,
+        "question": "Who supervised the PhD of the inventor of Generative Adversarial Networks?",
+        "reasoning": "To determine who supervised the PhD of the inventor of Generative Adversarial Networks (GANs), we need to follow these steps: First, identify the individual who invented GANs. Next, find out where that person completed their PhD. Finally, look up who supervised their PhD at that specific institution.",
+        "sub_questions": [
+          "Who invented Generative Adversarial Networks?",
+          "Where did the inventor of Generative Adversarial Networks complete their PhD?",
+          "Who supervised the PhD of the inventor of Generative Adversarial Networks at that institution?"
+        ]
+      },
+      {
+        "augmented": true,
+        "question": "What company acquired the organization that created AlphaGo?",
+        "reasoning": "To determine which company acquired the organization that created AlphaGo, we first need to identify the organization responsible for the creation of AlphaGo. Once we have identified the organization, we can then find out which company acquired it.",
+        "sub_questions": [
+          "Who created AlphaGo?",
+          "Which company acquired the organization that created AlphaGo?"
+        ]
+      }
+    ],
+    "signature": {
+      "instructions": "Break a complex multi-hop question into 2-4 simpler, ordered sub-questions.\n\nEach sub-question should target a single fact or relationship.\nOrder the sub-questions so that earlier answers inform later ones\n(e.g., identify an entity first, then ask about that entity).\nTogether the sub-questions must cover ALL the information needed\nto answer the original question.",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "A complex question requiring multi-hop reasoning across multiple sources"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Sub Questions:",
+          "description": "A list of 2-4 simpler sub-questions, ordered by dependency, whose answers combine to fully answer the original question"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "synthesise.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "context": [
+          "Fei-Fei Li is a Chinese-American computer scientist and professor at Stanford University. She is the co-director of the Stanford Human-Centered AI Institute (HAI). She conceived and led the creation of ImageNet, the large-scale image dataset that catalyzed the modern deep learning revolution.",
+          "ImageNet is a large-scale hierarchical image database created by Fei-Fei Li and her research team at Stanford University. First published in 2009, it contains over 14 million labeled images organized according to the WordNet hierarchy. The associated ImageNet Large Scale Visual Recognition Challenge (ILSVRC) became the benchmark that catalyzed the deep learning revolution.",
+          "Alex Krizhevsky is a Ukrainian-Canadian computer scientist who designed AlexNet, the deep convolutional neural network that won the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) in 2012 by a decisive margin. He completed his PhD under Geoffrey Hinton at the University of Toronto. AlexNet achieved a top-5 error rate of 15.3 percent, nearly halving the previous best."
+        ],
+        "question": "At which university did the creator of ImageNet work?",
+        "reasoning": "The creator of ImageNet is Fei-Fei Li, as mentioned in the context: \"Fei-Fei Li is a Chinese-American computer scientist and professor at Stanford University. She is the co-director of the Stanford Human-Centered AI Institute (HAI).\" It also states that ImageNet was created by her and her research team at Stanford University: \"ImageNet is a large-scale hierarchical image database created by Fei-Fei Li and her research team at Stanford University.\" These statements confirm that Fei-Fei Li worked at Stanford University when she created ImageNet.",
+        "answer": "Stanford University"
+      },
+      {
+        "augmented": true,
+        "context": [
+          "Geoffrey Hinton is a British-Canadian cognitive psychologist and computer scientist. He was a professor at the University of Toronto for over 30 years and held a part-time position at Google Brain. He is widely regarded as one of the 'Godfathers of Deep Learning' and shared the 2018 ACM Turing Award with Yoshua Bengio and Yann LeCun for conceptual and engineering breakthroughs that made deep neural networks a critical component of computing.",
+          "Ilya Sutskever is an Israeli-Canadian computer scientist who completed his PhD under Geoffrey Hinton at the University of Toronto. He was a co-founder and former Chief Scientist of OpenAI. He was a co-author of the AlexNet paper that won the ImageNet challenge in 2012 and helped spark the deep learning revolution.",
+          "The ImageNet Challenge of 2012 (ILSVRC 2012) was a turning point in AI history. Alex Krizhevsky's AlexNet, developed in Geoffrey Hinton's lab at the University of Toronto, won the challenge with dramatically better accuracy than any previous method. This event is widely considered the beginning of the modern deep learning revolution, demonstrating the power of deep neural networks and GPU-accelerated training.",
+          "Alex Krizhevsky is a Ukrainian-Canadian computer scientist who designed AlexNet, the deep convolutional neural network that won the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) in 2012 by a decisive margin. He completed his PhD under Geoffrey Hinton at the University of Toronto. AlexNet achieved a top-5 error rate of 15.3 percent, nearly halving the previous best.",
+          "AlexNet is a deep convolutional neural network designed by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton at the University of Toronto. It won the 2012 ImageNet Large Scale Visual Recognition Challenge (ILSVRC) with a top-5 error rate of 15.3 percent, nearly halving the runner-up's error rate of 26.2 percent. AlexNet's victory is widely considered the event that ignited the modern deep learning era.",
+          "Stanford University is located in Stanford, California, United States. It houses the Stanford Artificial Intelligence Laboratory (SAIL), founded in 1962, and the Human-Centered AI Institute (HAI). Located in the heart of Silicon Valley, it is closely connected to the tech industry.",
+          "The University of Toronto is located in Toronto, Ontario, Canada. It is one of the world's leading AI research universities and is closely affiliated with the Vector Institute for Artificial Intelligence. Geoffrey Hinton's research group was based here, producing foundational work in deep learning including AlexNet.",
+          "MILA (the Quebec Artificial Intelligence Institute) is located in Montreal, Quebec, Canada. It was founded by Yoshua Bengio and has grown into one of the world's largest academic research centers dedicated to deep learning, with over 1,000 researchers."
+        ],
+        "question": "In which country is the university where Geoffrey Hinton was a professor?",
+        "reasoning": "Geoffrey Hinton was a professor at the University of Toronto for over 30 years. According to the context, the University of Toronto is located in Toronto, Ontario, Canada. Therefore, the country where the university is located is Canada.",
+        "answer": "Canada"
+      },
+      {
+        "augmented": true,
+        "context": [
+          "Ian Goodfellow is an American-Canadian machine learning researcher who invented Generative Adversarial Networks (GANs) in 2014. He completed his PhD at the University of Montreal under the supervision of Yoshua Bengio and Aaron Courville. GANs consist of two neural networks — a generator and a discriminator — that compete against each other.",
+          "Generative Adversarial Networks (GANs) are a deep learning framework invented by Ian Goodfellow in 2014 while he was a PhD student at the University of Montreal under Yoshua Bengio. A GAN consists of two neural networks — a generator that creates synthetic data and a discriminator that distinguishes real data from generated data — trained in an adversarial minimax game.",
+          "Yoshua Bengio is a Canadian computer scientist born in Paris, France. He is a professor at the University of Montreal and the founder and scientific director of MILA (Quebec AI Institute). He shared the 2018 ACM Turing Award with Geoffrey Hinton and Yann LeCun. He is known for foundational contributions to recurrent neural networks, word embeddings, generative adversarial networks, and the attention mechanism."
+        ],
+        "question": "Who supervised the PhD of the inventor of Generative Adversarial Networks?",
+        "reasoning": "From the context, we learn that Ian Goodfellow is the inventor of Generative Adversarial Networks (GANs), which he invented in 2014. During his PhD at the University of Montreal, he was supervised by Yoshua Bengio and Aaron Courville. The key fact from the first and second passages is that Ian Goodfellow's PhD supervisors were Yoshua Bengio and Aaron Courville. Therefore, the supervisors of the PhD of Ian Goodfellow, who invented GANs, are identified.",
+        "answer": "Yoshua Bengio and Aaron Courville"
+      },
+      {
+        "augmented": true,
+        "context": [
+          "AlphaGo is an AI program created by DeepMind that plays the board game Go. It defeated world champion Lee Sedol 4 games to 1 in a historic match held in Seoul, South Korea in March 2016. AlphaGo used a combination of deep neural networks and Monte Carlo tree search, trained through supervised learning from human games and reinforcement learning from self-play.",
+          "The AlphaGo vs. Lee Sedol match was a historic event held in March 2016 at the Four Seasons Hotel in Seoul, South Korea. DeepMind's AlphaGo defeated the world Go champion Lee Sedol 4 games to 1. The match was watched by over 200 million viewers worldwide and demonstrated that AI could master a game long considered too complex for computers.",
+          "DeepMind is an AI research laboratory founded in London, United Kingdom, in September 2010 by Demis Hassabis, Shane Legg, and Mustafa Suleyman. It was acquired by Google (Alphabet) in January 2014 for approximately 500 million dollars. DeepMind created AlphaGo, AlphaFold, and numerous other breakthrough AI systems."
+        ],
+        "question": "What company acquired the organization that created AlphaGo?",
+        "reasoning": "To identify the company that acquired the organization behind AlphaGo, we first note from the context that AlphaGo was created by DeepMind. It is mentioned in the third passage that DeepMind is an AI research laboratory founded in London and was acquired by Google (now Alphabet) in January 2014 for approximately 500 million dollars. Therefore, the company that acquired the organization that created AlphaGo is Google (Alphabet).",
+        "answer": "Google (Alphabet)"
+      }
+    ],
+    "signature": {
+      "instructions": "Given retrieved context passages and a complex question, reason step-by-step\nthrough the evidence — explicitly connecting facts from different passages —\nand produce a concise, accurate final answer.\n\nYou MUST:\n1. Identify the relevant facts from at least 2 different passages\n2. Explicitly state how these facts connect to each other\n3. Show the logical chain from evidence to conclusion\n4. Give a concise final answer that directly addresses the question",
+      "fields": [
+        {
+          "prefix": "Context:",
+          "description": "Retrieved passages from the knowledge base, from multiple retrieval hops"
+        },
+        {
+          "prefix": "Question:",
+          "description": "The original complex multi-hop question to answer"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "Detailed step-by-step reasoning that: (1) identifies key facts from different passages, (2) connects them logically, and (3) derives the final answer. Must reference at least two distinct facts."
+        },
+        {
+          "prefix": "Answer:",
+          "description": "The concise final answer derived from the multi-hop reasoning"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "verifier.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "context": [
+          "Fei-Fei Li is a Chinese-American computer scientist and professor at Stanford University. She is the co-director of the Stanford Human-Centered AI Institute (HAI). She conceived and led the creation of ImageNet, the large-scale image dataset that catalyzed the modern deep learning revolution.",
+          "ImageNet is a large-scale hierarchical image database created by Fei-Fei Li and her research team at Stanford University. First published in 2009, it contains over 14 million labeled images organized according to the WordNet hierarchy. The associated ImageNet Large Scale Visual Recognition Challenge (ILSVRC) became the benchmark that catalyzed the deep learning revolution.",
+          "Alex Krizhevsky is a Ukrainian-Canadian computer scientist who designed AlexNet, the deep convolutional neural network that won the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) in 2012 by a decisive margin. He completed his PhD under Geoffrey Hinton at the University of Toronto. AlexNet achieved a top-5 error rate of 15.3 percent, nearly halving the previous best."
+        ],
+        "question": "At which university did the creator of ImageNet work?",
+        "proposed_answer": "Stanford University",
+        "proposed_reasoning": "The creator of ImageNet is Fei-Fei Li, as mentioned in the context: \"Fei-Fei Li is a Chinese-American computer scientist and professor at Stanford University. She is the co-director of the Stanford Human-Centered AI Institute (HAI).\" It also states that ImageNet was created by her and her research team at Stanford University: \"ImageNet is a large-scale hierarchical image database created by Fei-Fei Li and her research team at Stanford University.\" These statements confirm that Fei-Fei Li worked at Stanford University when she created ImageNet.",
+        "reasoning": "The context provides clear evidence that Fei-Fei Li is the creator of ImageNet and that she worked at Stanford University. It states, \"Fei-Fei Li is a Chinese-American computer scientist and professor at Stanford University,\" and also mentions, \"ImageNet is a large-scale hierarchical image database created by Fei-Fei Li and her research team at Stanford University.\" These statements confirm that the creation of ImageNet is linked to her position at Stanford University, fully supporting the proposed answer.",
+        "is_supported": true,
+        "confidence": "high",
+        "verified_answer": "Stanford University"
+      },
+      {
+        "augmented": true,
+        "context": [
+          "Geoffrey Hinton is a British-Canadian cognitive psychologist and computer scientist. He was a professor at the University of Toronto for over 30 years and held a part-time position at Google Brain. He is widely regarded as one of the 'Godfathers of Deep Learning' and shared the 2018 ACM Turing Award with Yoshua Bengio and Yann LeCun for conceptual and engineering breakthroughs that made deep neural networks a critical component of computing.",
+          "Ilya Sutskever is an Israeli-Canadian computer scientist who completed his PhD under Geoffrey Hinton at the University of Toronto. He was a co-founder and former Chief Scientist of OpenAI. He was a co-author of the AlexNet paper that won the ImageNet challenge in 2012 and helped spark the deep learning revolution.",
+          "The ImageNet Challenge of 2012 (ILSVRC 2012) was a turning point in AI history. Alex Krizhevsky's AlexNet, developed in Geoffrey Hinton's lab at the University of Toronto, won the challenge with dramatically better accuracy than any previous method. This event is widely considered the beginning of the modern deep learning revolution, demonstrating the power of deep neural networks and GPU-accelerated training.",
+          "Alex Krizhevsky is a Ukrainian-Canadian computer scientist who designed AlexNet, the deep convolutional neural network that won the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) in 2012 by a decisive margin. He completed his PhD under Geoffrey Hinton at the University of Toronto. AlexNet achieved a top-5 error rate of 15.3 percent, nearly halving the previous best.",
+          "AlexNet is a deep convolutional neural network designed by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton at the University of Toronto. It won the 2012 ImageNet Large Scale Visual Recognition Challenge (ILSVRC) with a top-5 error rate of 15.3 percent, nearly halving the runner-up's error rate of 26.2 percent. AlexNet's victory is widely considered the event that ignited the modern deep learning era.",
+          "Stanford University is located in Stanford, California, United States. It houses the Stanford Artificial Intelligence Laboratory (SAIL), founded in 1962, and the Human-Centered AI Institute (HAI). Located in the heart of Silicon Valley, it is closely connected to the tech industry.",
+          "The University of Toronto is located in Toronto, Ontario, Canada. It is one of the world's leading AI research universities and is closely affiliated with the Vector Institute for Artificial Intelligence. Geoffrey Hinton's research group was based here, producing foundational work in deep learning including AlexNet.",
+          "MILA (the Quebec Artificial Intelligence Institute) is located in Montreal, Quebec, Canada. It was founded by Yoshua Bengio and has grown into one of the world's largest academic research centers dedicated to deep learning, with over 1,000 researchers."
+        ],
+        "question": "In which country is the university where Geoffrey Hinton was a professor?",
+        "proposed_answer": "Canada",
+        "proposed_reasoning": "Geoffrey Hinton was a professor at the University of Toronto for over 30 years. According to the context, the University of Toronto is located in Toronto, Ontario, Canada. Therefore, the country where the university is located is Canada.",
+        "reasoning": "The context provides explicit information that Geoffrey Hinton was a professor at the University of Toronto. It also clearly states that the University of Toronto is located in Toronto, Ontario, Canada. Therefore, it is correct to conclude that the country where the university is located is Canada.",
+        "is_supported": true,
+        "confidence": "high",
+        "verified_answer": "Canada"
+      },
+      {
+        "augmented": true,
+        "context": [
+          "Ian Goodfellow is an American-Canadian machine learning researcher who invented Generative Adversarial Networks (GANs) in 2014. He completed his PhD at the University of Montreal under the supervision of Yoshua Bengio and Aaron Courville. GANs consist of two neural networks — a generator and a discriminator — that compete against each other.",
+          "Generative Adversarial Networks (GANs) are a deep learning framework invented by Ian Goodfellow in 2014 while he was a PhD student at the University of Montreal under Yoshua Bengio. A GAN consists of two neural networks — a generator that creates synthetic data and a discriminator that distinguishes real data from generated data — trained in an adversarial minimax game.",
+          "Yoshua Bengio is a Canadian computer scientist born in Paris, France. He is a professor at the University of Montreal and the founder and scientific director of MILA (Quebec AI Institute). He shared the 2018 ACM Turing Award with Geoffrey Hinton and Yann LeCun. He is known for foundational contributions to recurrent neural networks, word embeddings, generative adversarial networks, and the attention mechanism."
+        ],
+        "question": "Who supervised the PhD of the inventor of Generative Adversarial Networks?",
+        "proposed_answer": "Yoshua Bengio and Aaron Courville",
+        "proposed_reasoning": "From the context, we learn that Ian Goodfellow is the inventor of Generative Adversarial Networks (GANs), which he invented in 2014. During his PhD at the University of Montreal, he was supervised by Yoshua Bengio and Aaron Courville. The key fact from the first and second passages is that Ian Goodfellow's PhD supervisors were Yoshua Bengio and Aaron Courville. Therefore, the supervisors of the PhD of Ian Goodfellow, who invented GANs, are identified.",
+        "reasoning": "The context provides information that Ian Goodfellow invented Generative Adversarial Networks (GANs) during his PhD studies. It specifically mentions that his PhD was completed at the University of Montreal under the supervision of Yoshua Bengio and Aaron Courville. This directly supports the reasoning that Ian Goodfellow's PhD supervisors, at the time he invented GANs, were indeed Yoshua Bengio and Aaron Courville, as noted in both the first and second passages.",
+        "is_supported": true,
+        "confidence": "high",
+        "verified_answer": "Yoshua Bengio and Aaron Courville"
+      },
+      {
+        "augmented": true,
+        "context": [
+          "AlphaGo is an AI program created by DeepMind that plays the board game Go. It defeated world champion Lee Sedol 4 games to 1 in a historic match held in Seoul, South Korea in March 2016. AlphaGo used a combination of deep neural networks and Monte Carlo tree search, trained through supervised learning from human games and reinforcement learning from self-play.",
+          "The AlphaGo vs. Lee Sedol match was a historic event held in March 2016 at the Four Seasons Hotel in Seoul, South Korea. DeepMind's AlphaGo defeated the world Go champion Lee Sedol 4 games to 1. The match was watched by over 200 million viewers worldwide and demonstrated that AI could master a game long considered too complex for computers.",
+          "DeepMind is an AI research laboratory founded in London, United Kingdom, in September 2010 by Demis Hassabis, Shane Legg, and Mustafa Suleyman. It was acquired by Google (Alphabet) in January 2014 for approximately 500 million dollars. DeepMind created AlphaGo, AlphaFold, and numerous other breakthrough AI systems."
+        ],
+        "question": "What company acquired the organization that created AlphaGo?",
+        "proposed_answer": "Google (Alphabet)",
+        "proposed_reasoning": "To identify the company that acquired the organization behind AlphaGo, we first note from the context that AlphaGo was created by DeepMind. It is mentioned in the third passage that DeepMind is an AI research laboratory founded in London and was acquired by Google (now Alphabet) in January 2014 for approximately 500 million dollars. Therefore, the company that acquired the organization that created AlphaGo is Google (Alphabet).",
+        "reasoning": "The context clearly states that AlphaGo was created by DeepMind. Furthermore, it specifies in the third passage that DeepMind was acquired by Google (Alphabet) in January 2014. This directly supports the proposed reasoning that Google's acquisition of DeepMind is the reason why Google (Alphabet) is the company that acquired the creator of AlphaGo.",
+        "is_supported": true,
+        "confidence": "high",
+        "verified_answer": "Google (Alphabet)"
+      }
+    ],
+    "signature": {
+      "instructions": "Verify that a proposed answer to a multi-hop question is fully supported\nby the retrieved evidence passages.\n\nCheck carefully that:\n1. Every claim in the answer is traceable to specific passages\n2. The reasoning chain is logically valid (no gaps or leaps)\n3. No information is hallucinated or assumed beyond the evidence\n4. The answer directly and completely addresses the question",
+      "fields": [
+        {
+          "prefix": "Context:",
+          "description": "The retrieved passages used as evidence"
+        },
+        {
+          "prefix": "Question:",
+          "description": "The original multi-hop question"
+        },
+        {
+          "prefix": "Proposed Answer:",
+          "description": "The answer to verify against the evidence"
+        },
+        {
+          "prefix": "Proposed Reasoning:",
+          "description": "The reasoning chain that produced the proposed answer"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Is Supported:",
+          "description": "True if the answer is fully supported by the evidence, False otherwise"
+        },
+        {
+          "prefix": "Confidence:",
+          "description": "Confidence level: 'high' (answer clearly and fully supported), 'medium' (mostly supported with minor gaps), or 'low' (weak or no support from evidence)"
+        },
+        {
+          "prefix": "Verified Answer:",
+          "description": "The corrected/refined answer if issues were found, or the same answer if it is correct"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.1.3",
+      "cloudpickle": "3.1"
+    }
+  }
+}
